@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════
+   RE:SOLE — Centralized Theme System (BADDIES / BROSKI / DEFAULT)
+   ═══════════════════════════════════════════════ */
+
+:root {
+  --theme-accent: #CDFF00;
+  --theme-accent-dark: #A8D600;
+  --theme-accent-btn: #CDFF00;
+  --theme-accent-btn-text: #0A0A0A;
+  --theme-accent-glow: #E5FF55;
+  --theme-accent-rgb: 205, 255, 0;
+}
+
+[data-theme="baddies"] {
+  --theme-accent: #FF2D78;
+  --theme-accent-dark: #B8184F;
+  --theme-accent-btn: #DC1F66;
+  --theme-accent-btn-text: #FFFFFF;
+  --theme-accent-glow: #FF4D91;
+  --theme-accent-rgb: 255, 45, 120;
+}
+
+[data-theme="broski"] {
+  --theme-accent: #0088FF;
+  --theme-accent-dark: #005CB8;
+  --theme-accent-btn: #0070DD;
+  --theme-accent-btn-text: #FFFFFF;
+  --theme-accent-glow: #33A0FF;
+  --theme-accent-rgb: 0, 136, 255;
+}
+
+@theme {
+  /* Core palette — dynamically themed */
+  --color-obsidian: #0A0A0A;
+  --color-charcoal: #141414;
+  --color-darkgray: #1A1A1A;
+  --color-midgray: #3D3D3D;
+  --color-silver: #D6D6D6;
+  --color-chrome: #F4F4F4;
+  --color-acid: var(--theme-accent);
+  --color-acid-dark: var(--theme-accent-dark);
+
+  /* BADDIES palette */
+  --color-cherry: #FF2D78;
+  --color-cherry-dark: #B8184F;
+  --color-cherry-btn: #DC1F66; /* white text on this passes WCAG AA (4.7:1) */
+  --color-cherry-glow: #FF4D91;
+
+  /* BROSKI palette */
+  --color-electric: #0088FF;
+  --color-electric-dark: #005CB8;
+  --color-electric-btn: #0070DD; /* white text on this passes WCAG AA (4.8:1) */
+  --color-electric-glow: #33A0FF;
+
+  /* Functional */
+  --color-success: #00E676;
+  --color-warning: #FFD600;
+  --color-error: #FF3D3D;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing scale */
+  --spacing-section: 6rem;
+  --spacing-container: 1.5rem;
+
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* Motion utilities */
+  --animate-spin-slow: spin 6s linear infinite;
+  --animate-drift: drift 14s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-sheen: sheen 5s ease-in-out infinite;
+}
+
+/* ── Base Styles ───────────────────────────── */
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-obsidian);
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-body);
+  color: white;
+  background-color: var(--color-obsidian);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-acid);
+  color: var(--color-obsidian);
+}
+
+/* ── Scrollbar ─────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-obsidian);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-midgray);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-acid);
+}
+
+/* ── Custom Cursor ─────────────────────────── */
+
+.sneaker-cursor {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+  z-index: 99999;
+  transition: transform 0.15s var(--ease-out-expo);
+  will-change: transform;
+}
+
+.sneaker-cursor.clicking {
+  transform: scale(0.85) rotate(-10deg);
+}
+
+.sneaker-cursor.hovering {
+  transform: scale(1.2) rotate(5deg);
+}
+
+@media (pointer: coarse) {
+  .sneaker-cursor { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sneaker-cursor { display: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Utility Classes ───────────────────────── */
+
+.text-gradient-acid {
+  background: linear-gradient(135deg, var(--theme-accent), var(--theme-accent-glow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-cherry {
+  background: linear-gradient(135deg, var(--color-cherry), var(--color-cherry-glow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-electric {
+  background: linear-gradient(135deg, var(--color-electric), var(--color-electric-glow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow-acid {
+  box-shadow: 0 0 24px rgba(var(--theme-accent-rgb), 0.35), 0 0 70px rgba(var(--theme-accent-rgb), 0.12);
+}
+
+[data-theme="baddies"] .bg-acid,
+[data-theme="broski"] .bg-acid,
+[data-theme="baddies"] button.bg-acid,
+[data-theme="broski"] button.bg-acid,
+[data-theme="baddies"] a.bg-acid,
+[data-theme="broski"] a.bg-acid {
+  color: #FFFFFF !important;
+}
+
+.glow-cherry {
+  box-shadow: 0 0 24px rgba(255, 45, 120, 0.35), 0 0 70px rgba(255, 45, 120, 0.12);
+}
+
+.glow-electric {
+  box-shadow: 0 0 24px rgba(0, 136, 255, 0.35), 0 0 70px rgba(0, 136, 255, 0.12);
+}
+
+.bg-noise {
+  position: relative;
+}
+
+.bg-noise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Container ─────────────────────────────── */
+
+.container-resole {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-left: var(--spacing-container);
+  padding-right: var(--spacing-container);
+}
+
+@media (min-width: 768px) {
+  .container-resole {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-resole {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+/* ── Loading Skeleton ──────────────────────── */
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-darkgray) 25%,
+    var(--color-midgray) 50%,
+    var(--color-darkgray) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+/* ═══════════════════════════════════════════════
+   Motion + interaction polish
+   ═══════════════════════════════════════════════ */
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(30px, -24px, 0) scale(1.12); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-14px) rotate(1deg); }
+}
+
+@keyframes sheen {
+  0%, 60% { background-position: -150% 0; }
+  100% { background-position: 250% 0; }
+}
+
+/* Gradient text with a slow highlight sweep (used sparingly on hero headlines) */
+.text-sheen-acid {
+  background: linear-gradient(110deg, var(--color-acid) 35%, #FFFFFF 50%, var(--color-acid) 65%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: sheen 5s ease-in-out infinite;
+}
+
+/* Buttons, links and controls get tactile press feedback */
+@layer base {
+  /* In the base layer so any Tailwind transition-* utility on an element still wins */
+  button:not(:disabled), a[data-hoverable], [role="button"] {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: 0.2s;
+    transition-timing-function: var(--ease-out-quart);
+  }
+}
+
+button:not(:disabled):active, a[data-hoverable]:active {
+  transform: scale(0.96);
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-acid);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline-offset: 1px;
+}
+
+/* Foam bubbles rising in the Care Lab hero */
+@keyframes bubble {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  15% { opacity: 0.6; }
+  100% { transform: translateY(-340px) scale(1.15); opacity: 0; }
+}
+
+.bubble {
+  position: absolute;
+  bottom: -20px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(244, 244, 244, 0.55);
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.35), rgba(205,255,0,0.08));
+  animation: bubble 7s ease-in infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble, .text-sheen-acid { animation: none !important; }
+  .bubble { display: none; }
+  html { scroll-behavior: auto; }
+}

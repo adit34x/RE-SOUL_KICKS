@@ -1,0 +1,1 @@
+const t=[.16,1,.3,1],e={once:!0,margin:"-80px"},i=(s=.1,a=0)=>({hidden:{},visible:{transition:{staggerChildren:s,delayChildren:a}}}),n={hidden:{opacity:0,y:44,scale:.96},visible:{opacity:1,y:0,scale:1,transition:{duration:.75,ease:t}}};export{t as E,e as V,n as a,i as s};
